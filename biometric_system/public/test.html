@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fingerprint Capture</title>
+</head>
+<body>
+  <h2>Fingerprint Test</h2>
+  <button id="captureBtn">Capture Fingerprint</button>
+  <pre id="output"></pre>
+
+  <script src="js/scripts/websdk.client.bundle.min.js"></script>
+  <script>
+    const output = document.getElementById('output');
+    const btn = document.getElementById('captureBtn');
+
+    btn.addEventListener('click', async () => {
+      try {
+        output.textContent = "Capturing...";
+        const client = new DigitalPersona.WebAuth.Client();
+
+        const result = await client.authenticate(
+          new DigitalPersona.WebAuth.Credential("Fingerprint")
+        );
+
+        output.textContent = "Fingerprint Captured!";
+        console.log(result);
+      } catch (e) {
+        output.textContent = "Error: " + e;
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>
